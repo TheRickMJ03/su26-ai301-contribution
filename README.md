@@ -1,35 +1,34 @@
-# Contribution [#]: [Issue Title]
+# Contribution 1: Bug: Mutation CheckoutCustomerAttach should not throw error when reattaching the same user #12037
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+**Contribution Number:** 1  
+**Student:** Ricardo Mejia 
+**Issue:** https://github.com/saleor/saleor/issues/12037
+**Status:** Phase I Complete
 
----
+
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
-
+I chose this issue because I genuinely enjoy building and testing APIs. During my undergrad I led the backend development of a multi-salon marketplace platform where I designed and tested over 45 REST API endpoints using Flask and SQLAlchemy — so debugging unexpected API behavior is something I'm comfortable with and find interesting.
+This bug involves a GraphQL mutation returning an incorrect error when an authenticated user tries to re-attach themselves to a checkout they're already attached to. It's a clear, well-scoped fix that I can reason about without needing deep domain knowledge of the entire Saleor codebase, while also giving me the opportunity to learn Django-based GraphQL patterns for the first time.
 ---
 
 ## Understanding the Issue
 
 ### Problem Description
-
-[In your own words, what's broken or missing?]
+The CheckoutCustomerAttach mutation throws a permission error when an authenticated user tries to attach themselves to a checkout they're already attached to.
 
 ### Expected Behavior
 
-[What should happen?]
+The mutation should return success when the same customer is re-attached to their own checkout.
 
 ### Current Behavior
 
-[What actually happens?]
+The API throws a GraphQL permission denied error instead of returning success.
 
 ### Affected Components
 
-[Which parts of the codebase are involved?]
+saleor/graphql/checkout/mutations.py  specifically the CheckoutCustomerAttach mutation logic
 
 ---
 
